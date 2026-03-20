@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <title>Formulário com erros</title>
+</head>
+
+<body bgcolor="white">
+
+    <h1>Cadastro</h1>
+
+    <form action="processa.php" metod="post">
+
+        Nome: <input type="text" name="nome">
+        <br>
+
+        Email: <input type="email" name="email">
+        <br>
+
+        Senha: <input type="password" name="senha">
+        <br>
+
+        <select name="pais">
+            <option>Brasil</option>
+            <option>Estados Unidos</option>
+            <input type="text" value="Outros:">
+        </select>
+
+        <br>
+
+        <checkbox>
+            <input type="radio" name="sexo" value="M"> Masculino
+            <input type="radio" name="sexo" value="F"> Feminino
+        </checkbox>
+
+        <br>
+
+        <input type="text" value="Outros:">
+        <input type="submit" value="Enviar">
+    </form>
+
+</body>
+
+</html>

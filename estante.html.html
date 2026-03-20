@@ -1,0 +1,273 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<title>Estante Virtual</title>
+
+<style>
+
+body{
+font-family:'Times New Roman', Times, serif;
+margin:0;
+background:#ffffff;
+}
+
+.header{
+padding:20px;
+background:#383838;
+color:rgb(255, 255, 255);
+text-align:center;
+}
+
+#busca{
+width:80%;
+padding:10px;
+margin-top:10px;
+font-size:16px;
+border-radius: 10px;
+border: 1px solid #aaa;
+}
+
+.container{
+display:flex;
+height:90vh;
+}
+
+.estante{
+width:35%;
+background:#818181;
+padding:20px;
+overflow-y:auto;
+}
+
+.genero{
+margin-top:20px;
+font-weight:bold;
+font-size:18px;
+border-bottom:1px solid #aaa;
+padding-bottom:5px;
+}
+
+.livro{
+display:flex;
+align-items:center;
+background:#242323;
+color:rgb(255, 255, 255);
+margin-bottom:10px;
+padding:10px;
+cursor:pointer;
+}
+
+.livro:hover{
+margin-bottom: 10px;
+background:#818181;
+border-radius: 10px;
+border: 1px solid #aaa;
+}
+
+.livro img{
+width:40px;
+margin-right:10px;
+}
+
+.detalhes{
+width:70%;
+padding:40px;
+background:#818181;
+}
+
+.detalhes img{
+width:220px;
+margin-bottom:20px;
+}
+
+</style>
+
+<script>
+
+const livros = [
+
+{
+titulo:"O Hobbit",
+genero:"Fantasia",
+imagem:"hobbit.jpg",
+sinopse:"Bilbo Bolseiro é um hobbit que leva uma vida tranquila e previsível em sua confortável toca no Condado. Tudo muda quando o mago Gandalf aparece acompanhado de treze anões liderados por Thorin Escudo-de-Carvalho. Eles convidam Bilbo para participar de uma aventura perigosa: recuperar o enorme tesouro do antigo reino anão de Erebor, atualmente guardado pelo terrível dragão Smaug. Apesar de não se considerar um aventureiro, Bilbo aceita a jornada e parte rumo a terras desconhecidas. Durante a viagem, o grupo enfrenta trolls, goblins, aranhas gigantes e outros perigos, além de atravessar florestas sombrias e montanhas traiçoeiras. Em uma caverna subterrânea, Bilbo encontra a criatura Gollum e, após um enigmático jogo de adivinhas, acaba entrando em posse de um misterioso anel com poderes extraordinários. Ao longo da jornada, o hobbit aparentemente comum revela coragem, inteligência e astúcia inesperadas, tornando-se peça fundamental para o sucesso da missão. A aventura culmina em grandes conflitos envolvendo homens, anões e elfos, mostrando que até o menor dos seres pode mudar o destino do mundo.",
+},
+
+{
+titulo:"A Guerra dos Tronos",
+genero:"Fantasia",
+imagem:"aguerradostronos.jpg",
+sinopse:"Em um continente onde as estações podem durar anos e o inverno pode significar destruição, várias casas nobres disputam o controle do Trono de Ferro de Westeros. A história acompanha diferentes personagens e famílias poderosas, como os Stark do Norte, os Lannister do rico oeste e os Targaryen exilados que ainda sonham em recuperar o poder perdido. Quando o rei Robert Baratheon pede a seu velho amigo Eddard Stark que se torne a Mão do Rei, Ned deixa sua terra natal e mergulha em um mundo perigoso de intrigas políticas, traições e segredos mortais na capital, Porto Real. Enquanto isso, além da gigantesca Muralha no extremo norte, antigos perigos começam a despertar nas terras geladas. Em outra parte do mundo, Daenerys Targaryen, última herdeira de uma dinastia caída, inicia sua própria jornada rumo ao poder. Repleto de alianças frágeis, ambição, violência e reviravoltas inesperadas, o livro constrói uma narrativa épica onde honra, poder e sobrevivência se entrelaçam em um jogo mortal.",
+},
+
+{
+titulo:"O Nome do Vento",
+genero:"Fantasia",
+imagem:"nomedovento.jpg",
+sinopse:"A história acompanha Kvothe, uma figura lendária cercada por rumores e histórias exageradas, conhecido por feitos extraordinários e mistérios sobre seu passado. Agora vivendo escondido como um simples estalajadeiro, ele decide finalmente contar sua verdadeira história a um cronista. Kvothe relata sua infância em uma trupe de artistas itinerantes, sua tragédia familiar e os eventos que o levaram a sobreviver sozinho nas ruas de uma grande cidade. Mais tarde, ele consegue entrar na prestigiosa Universidade, onde estuda magia, alquimia, música e diversas artes do conhecimento. Ao longo de sua jornada, Kvothe enfrenta pobreza, rivalidades perigosas e segredos antigos ligados a criaturas misteriosas conhecidas como Chandrian, responsáveis pela destruição de sua família. O livro mistura fantasia, aventura, música e mistério, explorando o crescimento de um personagem extremamente talentoso, mas também impulsivo e orgulhoso. Sua narrativa revela como nasce uma lenda — não apenas através de feitos heroicos, mas também por meio de erros, perdas e escolhas difíceis.",
+},
+
+{
+titulo:"The Bourne Identity",
+genero:"Ação/Suspense",
+imagem:"thebourneidentity.jpg",
+sinopse:"Um homem é encontrado à deriva no mar Mediterrâneo, gravemente ferido e sem qualquer memória de quem é. Após ser resgatado por um médico, ele descobre pistas intrigantes sobre sua identidade, incluindo um número de conta bancária implantado cirurgicamente em seu corpo. Ao seguir essas pistas, ele encontra grandes quantias de dinheiro e vários passaportes com nomes diferentes, indicando que sua vida anterior pode estar ligada ao mundo da espionagem. Ao mesmo tempo, assassinos e agentes secretos parecem determinados a eliminá-lo antes que ele descubra a verdade. Enquanto tenta reconstruir seu passado fragmentado, ele revela habilidades extraordinárias em combate, estratégia e sobrevivência. Assumindo o nome Jason Bourne, ele se envolve em uma complexa conspiração internacional envolvendo governos, organizações secretas e um assassino lendário conhecido como Carlos. O romance combina suspense psicológico, ação intensa e mistério, acompanhando a luta de um homem para descobrir quem realmente é enquanto foge daqueles que desejam vê-lo morto.",
+},
+
+{
+titulo:"The Matarese Circle",
+genero:"Ação/Suspense",
+imagem:"themataresecircle.jpg",
+sinopse:"Duas potências globais — Estados Unidos e União Soviética — descobrem indícios da existência de uma organização secreta extremamente poderosa chamada Matarese. Essa sociedade clandestina opera nas sombras há décadas e parece estar manipulando eventos internacionais para provocar crises e conflitos em escala mundial. Para impedir que essa organização alcance seus objetivos e mergulhe o mundo em caos, um agente da CIA e um agente da KGB, antigos inimigos que já se enfrentaram no passado, são forçados a colaborar. Apesar da profunda desconfiança entre eles, a ameaça representada pela Matarese é grande demais para ser ignorada. Conforme avançam na investigação, os dois descobrem uma rede complexa de poder, dinheiro e assassinatos cuidadosamente planejados. A trama mistura espionagem, intriga política e ação internacional, levando os protagonistas a percorrer diferentes países enquanto tentam impedir uma conspiração capaz de alterar o equilíbrio de poder global.",
+},
+
+{
+titulo:"The Icarus Agenda",
+genero:"Ação/Suspense",
+imagem:"theicarudagenda.jpg",
+sinopse:"Durante uma missão secreta envolvendo negociações com terroristas internacionais, o congressista americano Evan Kendrick acaba sendo fotografado ao lado de um grupo perigoso. A imagem se torna pública e, de repente, ele passa a ser acusado de colaborar com organizações extremistas. Sem entender completamente como foi envolvido nessa situação, Kendrick se vê perseguido tanto por terroristas quanto por forças governamentais que suspeitam de sua lealdade. À medida que tenta limpar seu nome, ele descobre uma complexa rede de conspirações políticas e interesses internacionais que se estendem muito além do que imaginava. Para sobreviver, ele precisa usar inteligência, coragem e aliados inesperados, enquanto enfrenta ameaças constantes e tenta revelar a verdade por trás da manipulação que o transformou em alvo.",
+},
+
+{
+titulo:"Orgulho e Preconceito",
+genero:"Romance",
+imagem:"orgulhoepreconceito.jpg",
+sinopse:"A história acompanha Elizabeth Bennet, uma jovem inteligente e espirituosa que vive com sua família em uma sociedade inglesa profundamente marcada por normas sociais rígidas e pela importância do casamento. Quando o rico e reservado Sr. Darcy entra em seu círculo social, os dois desenvolvem uma relação inicialmente marcada por julgamentos equivocados, orgulho e preconceito mútuos. Enquanto Elizabeth enfrenta pressões familiares e observa os diferentes tipos de relacionamentos ao seu redor, sua percepção sobre Darcy começa a mudar à medida que novas verdades vêm à tona. O romance explora temas como classe social, reputação, moralidade e crescimento pessoal, mostrando como primeiras impressões podem ser enganosas. Com diálogos inteligentes e personagens memoráveis, a história se tornou uma das obras mais celebradas da literatura romântica.",
+},
+
+{
+titulo:"Diário de Uma Paixão",
+genero:"Romance",
+imagem:"diariodeumapaixao.jpg",
+sinopse:"A narrativa acompanha a história de amor entre Noah Calhoun e Allie Nelson, dois jovens de origens sociais diferentes que se apaixonam intensamente durante um verão inesquecível. Apesar da força de seus sentimentos, as circunstâncias da vida e a desaprovação da família de Allie acabam separando os dois. Anos depois, Noah ainda vive com as lembranças daquele amor, enquanto reconstrói uma antiga casa que simboliza o sonho que compartilharam. Quando Allie descobre o que ele fez, decide reencontrá-lo antes de seguir com sua vida planejada. O reencontro reacende emoções profundas e coloca em questão as escolhas que ambos fizeram ao longo dos anos. A história alterna entre passado e presente, mostrando um amor duradouro capaz de atravessar décadas, dificuldades e mudanças da vida.",
+},
+
+{
+titulo:"Como Eu Era Antes de Você",
+genero:"Romance",
+imagem:"comoeueraantesdevoce.jpg",
+sinopse:"Louisa Clark é uma jovem simples e otimista que vive em uma pequena cidade e aceita um emprego como cuidadora de Will Traynor, um homem rico e bem-sucedido que ficou tetraplégico após um acidente. Antes aventureiro e cheio de vida, Will agora vive isolado e amargurado, acreditando que sua vida perdeu o sentido. A convivência entre os dois começa de forma difícil, mas aos poucos Louisa traz leveza, humor e novas perspectivas para a rotina de Will. Enquanto se aproximam emocionalmente, Louisa descobre que Will tomou uma decisão drástica sobre seu próprio futuro. Determinada a mostrar que a vida ainda pode valer a pena, ela se esforça para proporcionar novas experiências e momentos significativos para ele. A história aborda amor, escolhas pessoais, dignidade e os limites entre ajudar alguém e respeitar sua autonomia.",
+},
+
+{
+titulo:"Outlander",
+genero:"Romance",
+imagem:"outlander.jpg",
+sinopse:"Claire Randall é uma enfermeira inglesa que, logo após a Segunda Guerra Mundial, viaja pela Escócia com seu marido em uma tentativa de reconstruir a vida após os anos de conflito. Durante uma visita a um antigo círculo de pedras, Claire é misteriosamente transportada no tempo para o ano de 1743. Perdida em um período marcado por conflitos políticos e culturais, ela se vê envolvida com clãs escoceses e com o perigoso cenário da Escócia do século XVIII. Para sobreviver, Claire precisa usar seu conhecimento médico moderno e sua inteligência em um mundo cheio de intrigas e violência. Nesse contexto, ela conhece Jamie Fraser, um jovem guerreiro escocês cuja coragem e honra conquistam seu coração. Dividida entre duas épocas e dois amores, Claire enfrenta escolhas difíceis enquanto tenta entender seu destino.",
+},
+
+{
+titulo:"Jane Eyre",
+genero:"Romance",
+imagem:"janeeyre.jpg",
+sinopse:"Jane Eyre é uma jovem órfã que cresce enfrentando negligência, abuso e solidão, primeiro na casa de parentes distantes e depois em uma rígida escola interna. Apesar das dificuldades, ela desenvolve um forte senso de moralidade, independência e dignidade. Ao se tornar adulta, Jane aceita um emprego como governanta na misteriosa propriedade de Thornfield Hall, onde passa a cuidar de uma jovem pupila. Lá, ela conhece o enigmático proprietário da casa, Edward Rochester. Aos poucos, Jane e Rochester desenvolvem uma ligação emocional profunda, marcada por sinceridade, inteligência e respeito mútuo. No entanto, segredos sombrios escondidos em Thornfield ameaçam destruir essa relação e colocar em risco a felicidade que ambos desejam. A história acompanha a jornada de crescimento pessoal de Jane, sua busca por amor verdadeiro e sua luta para manter seus princípios em um mundo que frequentemente tenta limitá-la.",
+}
+
+]
+
+function carregarLivros(){
+
+const lista = document.getElementById("lista")
+lista.innerHTML=""
+
+let generos = {}
+
+livros.forEach((livro,index)=>{
+
+if(!generos[livro.genero]){
+generos[livro.genero]=[]
+}
+
+generos[livro.genero].push({livro,index})
+
+})
+
+for(let genero in generos){
+
+const tituloGenero=document.createElement("div")
+tituloGenero.className="genero"
+tituloGenero.innerText=genero
+
+lista.appendChild(tituloGenero)
+
+generos[genero].forEach(item=>{
+
+const div=document.createElement("div")
+div.className="livro"
+
+div.innerHTML=`
+<img src="${item.livro.imagem}">
+<span>${item.livro.titulo}</span>
+`
+
+div.onclick=()=>mostrarLivro(item.index)
+
+lista.appendChild(div)
+
+})
+
+}
+
+}
+
+function mostrarLivro(index){
+
+document.getElementById("titulo").innerText=livros[index].titulo
+document.getElementById("capa").src=livros[index].imagem
+document.getElementById("sinopse").innerText=livros[index].sinopse
+
+}
+
+function buscarLivro(){
+
+const texto=document.getElementById("busca").value.toLowerCase()
+
+const itens=document.querySelectorAll(".livro")
+
+itens.forEach(item=>{
+
+const nome=item.innerText.toLowerCase()
+
+item.style.display=nome.includes(texto) ? "flex" : "none"
+
+})
+
+}
+
+window.onload=carregarLivros
+
+</script>
+
+</head>
+
+<body>
+
+<div class="header">
+
+<h1>Estante Virtual</h1>
+
+<input type="text" id="busca" placeholder="Buscar Livro..." onkeyup="buscarLivro()">
+
+</div>
+
+<div class="container">
+
+<div class="estante" id="lista"></div>
+
+<div class="detalhes">
+
+<h2 id="titulo">Selecione um livro</h2>
+
+<img id="capa" src="">
+
+<p id="sinopse">
+Clique em um livro para obter informações.
+</p>
+
+</div>
+
+</div>
+
+</body>
+</html>
